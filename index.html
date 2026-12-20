@@ -308,6 +308,67 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
   #accounts .assetPick{display:block!important}
   .accCell strong{font-size:13px}
 }
+
+.learning #period,.learning #slipViews,.learning .options,.learning .presets,.learning #activeNote,.learning #customFields{display:none!important}
+#nav [data-id=lesson]{color:var(--accent)}#nav [data-id=lesson]::before{content:'▶';margin-right:6px;font-size:10px}
+#lesson{--ice:#91caff;--sun:#ffda56;--glass:#0b151f;color:#f1f5fb}
+#lesson p{line-height:1.48;margin:7px 0 0}
+#lesson button{min-height:33px}#lesson button[aria-pressed=true]{color:var(--accent);background:#302619;border-color:#926631}
+#lesson button:disabled{cursor:default}
+.walkTop,.walkControls,.walkButtons,.walkMore,.walkSwitch,.walkRange,.walkChartTop,.walkLine,.walkOrder>div,.walkSteps,.walkClosed{display:flex;align-items:center;gap:8px}
+.walkTop,.walkChartTop,.walkLine,.walkOrder>div,.walkClosed{justify-content:space-between}
+.walkTop{margin-bottom:13px;flex-wrap:wrap}.walkTop h2{font-size:21px}.walkTop h2 span{font-weight:400;color:var(--sub)}#lesson .walkTop p{font-size:13px;margin-top:2px}
+.walkPins,.walkWallet,.walkRuleGrid,.walkTrades,.walkGrid,.walkTri,.walkDuo,.walkCandle{display:grid;gap:12px;min-width:0}
+.walkPins{grid-template-columns:repeat(6,minmax(0,1fr));margin:0 0 10px;gap:6px}
+.walkPins button{text-align:left;display:flex;align-items:center;gap:9px;white-space:normal;padding:10px 12px;font-size:13px;color:var(--sub);background:var(--card);border-color:var(--line)}
+.walkPins time{font:600 13px var(--mono);color:var(--muted)}
+.walkPins [aria-pressed=true] time{color:var(--accent)}
+#walkTime{display:flex;gap:14px;align-items:center;scroll-margin-top:12px;margin-right:auto}#walkTime time{font:600 25px var(--mono)}#walkTime b{font-size:20px;letter-spacing:-.2px}
+.walkSpeed select{font-size:12px;color:var(--sub);height:34px}
+#walkPlay{background:var(--accent);color:#241703;border-color:var(--accent);width:126px}#walkPlay:hover{filter:brightness(1.1)}
+.walkRange{margin:9px 0 10px;gap:12px}.walkRange time{color:var(--muted);font:12px var(--mono)}#walkRange{margin:0;flex:1;accent-color:var(--accent);cursor:pointer;height:25px;padding:0;min-width:0}
+.walkGrid{grid-template-columns:minmax(0,1.9fr) minmax(340px,1fr);gap:15px}
+.walkPlot,#walkInfo,.walkCalc,.walkTrades>div,.walkRuleGrid>div,#walkAnswer{min-width:0;border-radius:6px;background:var(--glass);padding:14px 16px}
+.walkPlot{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:6px;padding:10px 12px}
+#walkGraph{cursor:crosshair;min-width:0;width:100%;line-height:0;touch-action:pan-y}
+#walkGraph svg{display:block}
+#walkGraph text{font:11px var(--mono);fill:var(--muted)}
+#walkHint{font-size:12px;color:var(--muted);text-align:center;line-height:1.4}
+#walkCompare{display:flex;gap:11px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px}
+#walkCompare b{font:600 17px var(--mono);color:var(--ice)}#walkCompare span:last-child b{color:var(--sun)}#walkCompare strong{font:600 18px var(--mono);color:var(--sub)}
+#walkZoom,#walkMatch{font-size:12px;padding:5px 8px;color:var(--sub)}
+#walkInfo{display:flex;flex-direction:column;justify-content:center;padding:17px 19px}
+.walkState{border-left:3px solid var(--accent);padding-left:12px}
+.walkState[data-side="1"]{border-color:var(--good)}.walkState[data-side="-1"]{border-color:var(--bad)}
+.walkState h2{margin-top:4px;font-size:22px}
+.walkOrder{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}
+.walkOrder>div{font-size:13px;color:var(--accent);flex-wrap:wrap}
+.walkOrder>div b,.walkClosed b,.walkLine b{font:600 14px var(--mono);white-space:nowrap}
+.walkOrder p{position:relative;padding-left:27px}
+.walkOrder p span{position:absolute;left:0;top:1px;display:inline-grid;place-items:center;border-radius:50%;font:12px var(--mono);height:19px;width:19px;background:#24394b;color:#fff}
+.walkClosed,.walkSizing{font-size:13px;flex-wrap:wrap}#lesson .walkClosed{border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
+.walkWallet{grid-template-columns:repeat(4,1fr);margin-top:15px;gap:0}
+.walkWallet>div{border-left:1px solid var(--line);padding:1px 14px;min-width:0}.walkWallet>div:first-child{border:0;padding-left:3px}
+.walkWallet strong{display:block;font:600 clamp(18px,1.65vw,26px) var(--mono);margin:4px 0}
+.walkWallet span{color:var(--muted);font-size:12px}
+.walkDuo{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.walkCandle{grid-template-columns:90px 1fr;align-items:center;padding:5px 0 4px;gap:14px}
+.walkCandle svg{max-height:165px;width:100%;color:var(--sub)}
+.walkLine{font-size:13px;color:var(--sub);border-bottom:1px solid #253749a3;padding:5px 0}
+.walkLine:last-child{border:0}.walkLine i{font-style:normal;color:var(--muted)}
+.walkCaption{font-weight:600;color:var(--accent);font-size:14px}
+.walkCalc,#walkAnswer,.walkRuleGrid{margin-top:15px}.walkCalc{font-size:13px}.walkCalc div{font:14px/1.55 var(--mono);margin:5px 0 10px;color:var(--sub)}.walkCalc b:last-of-type{color:var(--sun)}
+#walkLab>div{margin:15px 0}.walkTri{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+#walkAnswer b{font-size:18px;color:var(--accent)}.walkRuleGrid,.walkTrades{grid-template-columns:repeat(3,minmax(0,1fr))}
+.walkTrades{margin-top:14px}.walkSteps{margin:10px 0}.walkSteps button{font-size:12px;padding:8px;flex:1;color:var(--sub);white-space:normal}.walkSteps b{display:block;color:white;font:600 16px var(--mono);padding-top:3px}
+.walkRuleGrid h3{color:var(--accent)}.walkNote{color:var(--sub);font-size:13px;line-height:1.6;margin:14px 0}.walkMore{flex-wrap:wrap}
+@media(max-width:1250px){#nav{gap:15px}#nav button{font-size:13px}.walkPins button{flex-direction:column;align-items:flex-start;gap:3px}.walkGrid{grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr)}#walkCompare{gap:6px}#walkCompare b{font-size:15px}#walkCompare span b{display:block}}
+@media(max-width:1060px){#nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px 0;overflow:visible}#nav button,#nav button[data-id="native"]{min-width:0;margin:0;font-size:12px;padding:6px 0;border-radius:4px;background:var(--card);white-space:normal}#nav button.on{background:#362a1a}#nav #count{display:none}#nav button:nth-child(5){grid-column:auto}.walkControls{flex-wrap:wrap}.walkTrades>div{padding:12px}.walkRuleGrid{grid-template-columns:1fr 1fr}.walkSteps{gap:4px}.walkSteps button{padding:6px 2px}}
+@media(max-width:860px){.walkDuo,.walkTrades,.walkGrid{grid-template-columns:1fr}.walkDuo{gap:0}.walkPins{grid-template-columns:repeat(3,1fr)}.walkPins button{flex-direction:row;align-items:center;gap:8px}.walkWallet{grid-template-columns:1fr 1fr;row-gap:12px}.walkWallet>div:nth-child(odd){border-left:0;padding-left:3px}#walkTime{width:100%}.walkSpeed{margin-left:auto}#walkCompare b{font-size:16px}.walkControls{row-gap:10px}.walkGrid{gap:9px}#walkInfo{padding:14px}.walkTop h2{font-size:19px}}
+@media(max-width:640px){#lesson article{padding:10px}#nav button,#nav button[data-id="native"]{font-size:11.5px;padding:7px 2px}.walkRuleGrid{grid-template-columns:1fr}.walkSpeed{display:block;order:1}.walkSpeed select{width:90px;font-size:11px;padding:3px;height:30px}#walkTime{width:auto;gap:8px}#walkTime b{font-size:16px}#walkTime time{font-size:18px}.walkControls{row-gap:8px}.walkButtons{width:100%;order:2;gap:4px}.walkButtons button,#walkPlay{padding:4px 2px;font-size:11px;flex:1;width:auto}#walkPlay,#walkSkip{flex:1.85}.walkPins{gap:4px}.walkPins button{flex-direction:column;align-items:flex-start;padding:6px 8px;font-size:11px;gap:0}.walkPins time{font-size:12px}.walkPlot{padding:8px 4px}.walkChartTop{padding:0 4px;gap:3px}#walkCompare{gap:5px;font-size:11px}#walkCompare b{font-size:13px}#walkZoom{white-space:normal;max-width:80px;font-size:11px;padding:4px}#walkHint{font-size:11px}.walkState h2{font-size:18px}.walkWallet strong{font-size:18px}.walkWallet small,.walkState small{font-size:10px}.walkWallet>div{padding:0 7px}.walkWallet span{font-size:11.5px}.walkCandle{grid-template-columns:65px 1fr;gap:7px}.walkLine i{display:none}.walkTri button{padding:6px 2px;font-size:12px}.walkRange{margin:4px 0;gap:6px}.walkSwitch button{font-size:12px}.walkDuo p,#walkInfo p,.walkRuleGrid p{font-size:13px}.walkTop h2{font-size:18px}#lesson .walkTop p{font-size:12px}.walkCalc div{font-size:12px}.walkMore button{white-space:normal}}
+@media(max-width:365px){.walkButtons button,#walkPlay,#walkSkip{font-size:10px}.walkSteps b{font-size:13px}.walkPins button{padding:6px 4px}.walkPins button span{font-size:10px}.walkWallet strong{font-size:16px}.walkTri button{font-size:11px}#walkTime b{font-size:14px}.walkSpeed select{max-width:78px}}
+@media print{#lesson article{break-inside:avoid}.walkControls button,.walkRange,.walkSpeed,.walkMore,#walkMatch,#walkZoom{display:none}#walkGraph{background:#0b151f;print-color-adjust:exact}.walkGrid{grid-template-columns:1fr}#lesson p,.walkLine,.walkCalc,.walkWallet span{color:#223}}
+
 </style></head><body>
 <header><div class="wrap top"><div class="logo"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17v18M19 4v27M31 9v18"/><path stroke-width="7" d="M7 21v9M19 10v15M31 12v7"/></svg><b>VWAP</b></div><div id="headerDate">SIMULACIÓN HISTÓRICA &nbsp; · &nbsp; USD</div><button id="print" class="small">Imprimir / PDF</button></div></header>
 <main class="wrap">
@@ -322,7 +383,7 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 <div class="row options"><label>ETF<select id="fund"><option value="0">QQQ</option><option value="1">TQQQ</option></select></label><label>Capital inicial<select id="capital"></select></label><label>Tamaño<select id="size"></select></label><label>Costos por lado<select id="cost"></select></label><label>Período<select id="scope"></select></label><label>Datos<select id="source"><option value="0">Fuente única</option><option value="1">Sesiones recuperadas</option></select></label><div id="note"></div></div>
 <form id="customFields" hidden autocomplete="off"><label>Comisión · USD/acción<input id="feeUsd" inputmode="decimal"></label><label>Comisión · %<input id="feePct" inputmode="decimal"></label><label>Deslizamiento · USD/acción<input id="slipUsd" inputmode="decimal"></label><label>Deslizamiento · %<input id="slipPct" inputmode="decimal"></label><button id="apply" type="submit">Aplicar costos</button><span id="invalid" role="status"></span><small>Se suman los cuatro cargos en cada compra y venta. Escribe 0 en los que quieras excluir. Para un punto básico escribe 0,01 en el campo de porcentaje.</small></form>
 <div id="activeNote"><span id="coverageNote"></span><button data-page="method">Ver detalle →</button></div>
-<nav id="nav" aria-label="Secciones"><button data-id="home" class="on">Cartera</button><button data-id="stats">Métricas</button><button data-id="trades">Operaciones <span id="count"></span></button><button data-id="models">Costos y tamaño</button><button data-id="ledger">Registro diario</button><button data-id="validation">Validación</button><button data-id="method">Metodología</button><button data-id="native">MultiCharts</button></nav>
+<nav id="nav" aria-label="Secciones"><button data-id="home" class="on">Cartera</button><button data-id="lesson">Cómo opera</button><button data-id="stats">Métricas</button><button data-id="trades">Operaciones <span id="count"></span></button><button data-id="models">Costos y tamaño</button><button data-id="ledger">Registro diario</button><button data-id="validation">Validación</button><button data-id="method">Metodología</button><button data-id="native">MultiCharts</button></nav>
 <div id="pairSummary" aria-live="polite" aria-atomic="true" hidden></div>
 <div id="printhead"></div>
 <div id="independent"><div id="context"></div><div id="content" aria-live="polite"><p class="loading">Preparando las series históricas…</p></div></div>
@@ -1179,6 +1240,7 @@ const dayLink=day=>button(date(day),`data-page="trades" data-day="${day}"`,'inli
 function start(){
   const args=new URLSearchParams(location.search);
   openView(args);
+  if(args.get('seccion')==='estrategia')page='lesson';
   initSimulator();
   $('scope').innerHTML=options(periods,win);$('cost').innerHTML=options(slips,sc);
   for(const [select,fn] of [['source',v=>src=v],['fund',v=>sym=v],['scope',v=>win=v],['cost',v=>sc=v]])$(select).onchange=e=>{fn(+e.target.value);loadData()};
@@ -1197,6 +1259,7 @@ function extensionPending(end){
 }
 function setButtons(){
   updateViews();
+  document.body.classList.toggle('learning',page==='lesson');
   for(const b of document.querySelectorAll('#period button,.presets [data-cost],nav button')){
     const d=b.dataset,on=d.id?d.id===page:d.cost!=null?+d.cost===sc:+d.win===(win===2?3:win===5?6:win);
     b.classList.toggle(d.cost!=null?'chosen':'on',on);b.setAttribute('aria-pressed',String(on))
@@ -1214,6 +1277,11 @@ function setButtons(){
   put('tag',page==='native'?'MULTICHARTS':funds[sym]);put('count',loading?"…":num(x[14]));
   put('subtitle',page==='native'?' · Informes de 2011–2025':` · ${date(x[0])} – ${date(x[1])} &nbsp;·&nbsp; Simulación independiente`);
   put('printhead',page==='native'?'Informe de MultiCharts':`${funds[sym]} · ${periods[win]} · ${sources[src]} · ${sizes[mode]} · ${money(capital,0)} · ${costWords(sc)} · USD`);
+  if(page==='lesson'){
+    document.title='VWAP Scalping · Cómo opera';
+    put('tag','1 MIN');put('subtitle',' · Ejemplo de una sesión');
+    put('printhead','Cómo opera · QQQ · 2 de enero de 2018 · Nueva York');
+  }
 }
 let loading=false;
 async function loadData(){
@@ -1238,7 +1306,11 @@ function context(showAccounts){
   return note+scenarioNote(showAccounts);
 }
 function render(){
+  closeLesson();
   setButtons();if(loading||page==='native')return;
+  if(page==='lesson'){
+    put('context','');put('pairSummary','');openLesson();return;
+  }
   const showAccounts=page==='home'||page==='models';
   put('pairSummary',showAccounts?accountComparison():'');
   put('context',context(showAccounts));
@@ -1941,6 +2013,244 @@ function journal(){
  $('exportDaily').disabled=!ledgerRows.length;
  put('nDays',num(ledgerRows.length)+' de '+num(daily.length)+' sesiones');
  put('dailyTable',table(['Fecha','Inicial','Final','Bruto','Comisión','Deslizamiento','Neto','Retorno','Caída','Oper.','Ganadoras','Barras','Huecos¹','Recuperada'],ledgerRows.map(([d,a,b,g,f,s,z,r,dd,n,w,size,m,rec])=>tr([button(d,`data-day="${d}"`),money(a),money(b),color(g),money(f),money(s),color(z),paint(r),pct(dd),num(n),num(w),num(size),num(m),rec]))).replace('class="scroller"','class="scroller tall"')+foot('¹ Cantidad de minutos ausentes dentro de la sesión regular.'))
+}
+
+// Reproducción independiente de una sesión. Los precios de entrada se leen después de fijar la cantidad.
+const lessonBars=[[1565000,1566200,1564200,1565500,920339],[1565500,1565600,1563300,1563400,237295],[1563300,1564800,1563200,1563600,153083],[1563600,1563600,1562700,1563000,204891],[1563100,1563300,1561700,1562600,216514],[1562700,1563200,1562200,1562600,104117],[1562600,1563400,1562300,1563100,92504],[1563200,1565500,1563200,1565000,113213],[1565100,1566300,1564600,1566300,152837],[1566300,1567200,1566300,1567200,92028],[1567100,1568100,1567100,1568100,122725],[1568100,1568900,1567800,1568900,86137],[1568800,1570100,1568700,1569650,253369],[1569610,1570000,1569000,1569800,109502],[1569750,1570500,1569400,1569900,132614],[1569900,1571600,1569900,1570700,301087],[1570800,1571400,1570800,1571400,78659],[1571400,1572200,1571200,1572100,136675],[1572100,1572500,1571900,1572000,173689],[1571900,1572400,1571700,1572100,603993],[1571900,1573100,1571700,1572700,129833],[1572700,1573300,1572300,1573100,139541],[1573050,1573200,1572700,1572900,195457],[1572850,1573400,1572700,1573300,102563],[1573300,1573300,1572550,1572800,102563],[1572750,1572800,1571300,1571400,158612],[1571500,1572400,1571500,1572100,100812],[1572100,1572750,1572100,1572500,125944],[1572500,1573600,1572450,1573400,148694],[1573400,1575200,1573300,1574900,296898],[1574900,1575500,1574700,1574900,385461],[1575000,1575500,1575000,1575500,244440],[1575500,1576100,1575200,1575800,206612],[1575750,1575900,1575050,1575100,100163],[1575200,1575300,1575000,1575200,83457],[1575200,1575250,1574800,1574900,91714],[1575000,1575100,1574900,1575000,92352],[1575000,1575600,1574900,1575200,113693],[1575210,1575400,1575000,1575210,49670],[1575200,1575500,1575150,1575400,31522],[1575400,1575500,1575200,1575300,59811],[1575300,1575300,1574900,1574900,60395],[1575000,1575300,1574900,1575300,69095],[1575400,1575600,1575100,1575200,91800],[1575100,1575250,1575000,1575100,49408],[1575050,1575350,1575050,1575250,109535],[1575250,1575500,1575200,1575400,103727],[1575500,1575700,1575500,1575700,88385],[1575700,1576200,1575700,1576100,89402],[1576150,1576200,1575850,1576200,139634],[1576200,1576600,1576200,1576200,53318],[1576200,1576300,1575800,1575800,185377],[1575850,1576150,1575850,1576100,26677],[1576000,1576200,1576000,1576100,30343],[1576200,1576400,1576000,1576300,42095],[1576400,1577350,1576400,1577100,155732],[1577110,1577500,1576950,1577400,73489],[1577500,1578110,1577210,1578100,205335],[1578100,1579000,1577900,1577950,192143],[1577900,1578600,1577900,1578500,60803],[1578500,1579050,1578000,1578100,209517],[1578100,1578300,1578100,1578200,97197],[1578200,1578600,1578200,1578390,39873],[1578300,1578300,1577900,1577910,45553],[1578000,1578400,1578000,1578400,58108],[1578400,1578550,1578300,1578500,28536],[1578450,1578600,1578300,1578600,121847],[1578550,1578600,1577300,1577300,170376],[1577300,1577400,1576300,1576900,227917],[1576900,1577400,1576900,1577300,233758],[1577300,1578000,1577300,1577900,45648],[1577900,1578100,1577500,1577900,115601],[1577900,1578000,1577710,1577800,29396],[1577900,1578300,1577900,1578300,61687],[1578350,1578400,1577950,1578150,82187],[1578150,1578500,1578000,1578500,115720],[1578500,1578700,1578150,1578150,78083],[1578200,1578300,1578100,1578300,23300],[1578300,1578550,1578200,1578400,62677],[1578400,1578700,1578400,1578700,72888],[1578800,1578800,1578300,1578400,46529],[1578500,1578500,1578350,1578400,72039],[1578450,1578900,1578400,1578800,14458],[1578900,1579200,1578850,1578900,69672],[1579000,1579200,1578990,1579150,32691],[1579200,1579500,1579100,1579500,67030],[1579400,1579500,1579400,1579500,69254],[1579600,1579800,1579400,1579600,70620],[1579600,1579600,1579500,1579500,35331],[1579600,1579700,1579300,1579700,82912],[1579600,1579900,1579500,1579850,63271],[1579850,1580100,1579800,1579900,113485],[1579900,1579900,1579450,1579700,63878],[1579700,1579800,1579550,1579700,125011],[1579600,1579650,1579550,1579600,71885],[1579600,1579700,1579500,1579500,65892],[1579600,1579750,1579600,1579600,28068],[1579700,1579800,1579600,1579690,26137],[1579690,1579700,1579500,1579550,36058],[1579500,1579650,1579500,1579600,17656],[1579600,1579700,1579500,1579600,40928],[1579600,1579700,1579590,1579700,14425],[1579700,1580000,1579700,1580000,39779],[1579950,1580200,1579950,1580100,43307],[1580200,1580300,1580050,1580300,31080],[1580300,1580900,1580300,1580700,157206],[1580800,1581600,1580700,1581400,184495],[1581410,1581410,1581000,1581050,84673],[1581100,1581300,1580900,1580900,113756],[1580900,1581200,1580800,1581050,102472],[1581000,1581000,1580500,1580500,65851],[1580400,1580400,1580250,1580300,40122],[1580300,1580300,1579400,1579800,132111],[1579800,1579800,1579300,1579500,27740],[1579500,1579800,1579450,1579800,130788],[1579800,1580000,1579800,1580000,32476],[1580000,1580350,1580000,1580350,23426],[1580300,1580350,1579800,1579800,56341],[1579800,1580000,1579700,1579900,25690],[1579900,1580000,1579800,1580000,8670],[1580100,1580600,1580100,1580400,38634],[1580400,1580400,1580000,1580000,25936],[1580000,1580100,1579900,1580000,20862],[1580100,1580100,1579950,1580000,46739],[1580000,1580200,1579900,1580000,15995],[1580050,1580100,1579700,1579700,27861],[1579700,1579750,1579600,1579600,7992],[1579700,1579900,1579650,1579800,16488],[1579800,1580210,1579800,1580100,24733],[1580000,1580200,1580000,1580100,28884],[1580000,1580000,1579450,1579450,38811],[1579500,1579850,1579450,1579600,31942],[1579610,1579800,1579100,1579100,44438],[1579100,1579300,1578950,1579200,26959],[1579300,1579700,1579200,1579600,29769],[1579600,1579600,1579500,1579500,6971],[1579400,1579800,1579250,1579800,43794],[1579800,1580150,1579800,1580050,39447],[1580100,1580400,1580100,1580400,24560],[1580450,1580500,1580300,1580500,15726],[1580400,1580400,1580200,1580200,14226],[1580200,1580300,1580090,1580100,11453],[1580100,1580300,1580000,1580300,22895],[1580250,1580350,1580200,1580200,16210],[1580200,1580300,1580100,1580300,23512],[1580400,1580400,1580200,1580300,11145],[1580300,1580300,1579900,1579900,40433],[1579950,1580200,1579950,1580150,19596],[1580100,1580200,1579600,1580000,50154],[1579900,1579900,1579690,1579800,20602],[1579800,1579850,1579500,1579700,88840],[1579700,1579900,1579700,1579900,12208],[1579900,1580100,1579900,1580000,34873],[1579900,1580100,1579800,1580100,20749],[1580100,1580100,1579990,1580100,11779],[1580200,1580300,1580200,1580200,14619],[1580200,1580200,1580000,1580050,6371],[1580050,1580300,1580000,1580200,29368],[1580200,1580250,1580100,1580100,4913],[1580200,1580350,1580200,1580290,9022],[1580300,1580400,1580200,1580200,13500],[1580200,1580300,1580200,1580200,18202],[1580200,1580300,1580200,1580200,7038],[1580300,1580500,1580190,1580350,16551],[1580300,1580400,1580300,1580300,12025],[1580390,1580400,1580300,1580400,138743],[1580400,1580400,1580200,1580200,11389],[1580100,1580300,1580100,1580300,47170],[1580300,1580700,1580000,1580000,62209],[1580000,1580200,1580000,1580100,23582],[1580100,1580200,1580000,1580100,13269],[1580000,1580150,1580000,1580100,221198],[1580100,1580100,1580000,1580100,13836],[1580150,1580200,1580100,1580200,39205],[1580250,1580400,1580200,1580200,62886],[1580200,1580300,1580200,1580200,190317],[1580300,1580300,1580000,1580000,26301],[1579900,1579900,1579600,1579800,33866],[1579700,1579900,1579700,1579800,39982],[1579800,1579950,1579700,1579800,155829],[1579900,1579900,1579700,1579750,435352],[1579800,1579900,1579700,1579800,31025],[1579800,1579800,1579700,1579800,8199],[1579750,1579900,1579650,1579650,12953],[1579600,1579600,1579490,1579600,194757],[1579650,1579700,1579250,1579300,14056],[1579300,1579300,1579200,1579200,17778],[1579200,1579300,1579000,1579000,43414],[1579050,1579100,1579000,1579000,14370],[1579000,1579250,1579000,1579250,429126],[1579200,1579250,1579100,1579200,21370],[1579150,1579250,1579100,1579100,21594],[1579200,1579400,1579000,1579300,46056],[1579300,1579400,1579100,1579200,11569],[1579300,1579400,1579300,1579300,6673],[1579300,1579300,1579300,1579300,6039],[1579300,1579300,1579200,1579200,14787],[1579200,1579300,1579150,1579300,15244],[1579300,1579400,1579250,1579290,12582],[1579300,1579500,1579300,1579300,30226],[1579400,1579450,1579400,1579450,8597],[1579500,1579600,1579400,1579500,29345],[1579550,1579550,1579200,1579200,19992],[1579200,1579500,1579200,1579500,21090],[1579400,1579400,1579100,1579100,16337],[1579100,1579200,1578950,1578950,21187],[1579000,1579300,1579000,1579100,152261],[1579100,1579300,1579100,1579300,18918],[1579350,1579400,1579200,1579200,120472],[1579200,1579550,1579200,1579550,13439],[1579500,1579800,1579500,1579800,116045],[1579800,1579900,1579650,1579650,18609],[1579600,1579800,1579600,1579790,10852],[1579800,1580000,1579800,1580000,11669],[1580000,1580200,1580000,1580100,46959],[1580050,1580100,1580000,1580100,36249],[1580050,1580200,1580000,1580200,49029],[1580100,1580300,1580100,1580300,38734],[1580250,1580300,1580200,1580300,18299],[1580200,1580500,1580200,1580450,28567],[1580500,1580500,1580400,1580500,18811],[1580400,1580700,1580350,1580500,96367],[1580500,1580600,1580500,1580600,38058],[1580700,1580700,1580300,1580300,38843],[1580300,1580300,1580190,1580300,23246],[1580200,1580300,1579750,1579900,67921],[1579800,1579800,1579450,1579500,25300],[1579500,1579700,1579400,1579600,64273],[1579650,1579700,1579500,1579500,14267],[1579500,1579800,1579400,1579800,29128],[1579900,1580000,1579900,1579950,11570],[1579900,1580100,1579900,1580000,32152],[1580100,1580300,1580100,1580300,9059],[1580300,1580600,1580200,1580600,76335],[1580600,1580800,1580600,1580600,31157],[1580600,1580800,1580500,1580600,15993],[1580500,1580700,1580500,1580700,5214],[1580700,1580900,1580700,1580800,16699],[1580800,1581000,1580800,1581000,26577],[1580900,1580900,1580700,1580800,20116],[1580900,1580900,1580600,1580700,7849],[1580600,1580750,1580600,1580700,12159],[1580700,1580800,1580600,1580700,9424],[1580800,1581100,1580800,1581050,78885],[1581050,1581100,1580750,1580800,63468],[1580850,1580900,1580750,1580900,17101],[1580950,1581000,1580900,1581000,14287],[1581000,1581000,1580900,1581000,30719],[1581100,1581300,1581000,1581200,42928],[1581200,1581400,1581200,1581300,61754],[1581210,1581400,1581200,1581200,16500],[1581250,1581500,1581250,1581400,66070],[1581400,1581500,1581300,1581400,28188],[1581400,1581600,1581400,1581500,26616],[1581400,1581400,1581300,1581400,62021],[1581400,1581550,1581400,1581400,16234],[1581400,1581500,1581350,1581400,41260],[1581350,1581400,1581200,1581350,64270],[1581300,1581500,1581300,1581400,16951],[1581500,1581500,1581400,1581500,38740],[1581500,1581550,1581400,1581450,29857],[1581500,1581600,1581400,1581400,23054],[1581410,1581410,1581200,1581200,24438],[1581200,1581300,1581100,1581200,17580],[1581200,1581300,1580900,1581000,24241],[1581100,1581100,1580800,1580850,40006],[1580800,1581100,1580800,1581000,49886],[1580900,1581100,1580900,1581100,15704],[1581100,1581300,1581100,1581300,17645],[1581400,1581600,1581350,1581500,21733],[1581500,1581600,1581400,1581400,25187],[1581500,1582600,1581450,1582510,113705],[1582500,1583100,1582350,1582700,103643],[1582600,1583300,1582600,1583000,155755],[1583000,1583010,1582800,1583000,22470],[1583000,1583190,1582950,1583000,79464],[1583000,1583100,1582950,1583100,64641],[1583000,1583100,1582800,1582800,18427],[1582700,1582950,1582700,1582950,28524],[1582900,1583000,1582600,1582700,63668],[1582700,1582800,1582500,1582500,47650],[1582600,1582850,1582500,1582800,44726],[1582850,1583000,1582800,1583000,21089],[1583000,1583200,1582950,1583100,36099],[1583100,1583300,1583000,1583100,86421],[1583100,1583100,1583000,1583100,23918],[1583100,1583200,1582800,1582850,84158],[1582800,1582900,1582800,1582800,51704],[1582850,1582900,1582750,1582800,31421],[1582800,1583100,1582800,1583100,17453],[1583100,1583100,1582900,1583100,29320],[1583000,1583200,1582950,1583200,27916],[1583150,1583200,1582800,1582800,11122],[1582700,1582700,1582500,1582700,15136],[1582700,1582900,1582700,1582720,21896],[1582800,1582800,1582700,1582800,18818],[1582750,1582800,1582600,1582700,13456],[1582700,1582900,1582600,1582700,78459],[1582700,1582900,1582600,1582700,34020],[1582700,1582700,1582600,1582650,434262],[1582700,1582800,1582700,1582800,65982],[1582750,1582810,1582700,1582710,33323],[1582800,1582850,1582600,1582600,28477],[1582600,1582800,1582600,1582700,17683],[1582800,1582900,1582700,1582900,14422],[1582800,1582900,1582600,1582700,11626],[1582800,1582900,1582800,1582800,16135],[1582800,1582800,1582700,1582800,9779],[1582800,1583000,1582800,1582900,20034],[1582900,1582900,1582700,1582800,29743],[1582800,1582900,1582700,1582900,30203],[1582900,1583000,1582800,1583000,24459],[1583000,1583400,1582990,1583300,110469],[1583300,1583500,1583100,1583100,36076],[1583000,1583250,1582890,1582900,53683],[1582900,1583000,1582850,1582850,10797],[1582800,1582900,1582800,1582800,19411],[1582700,1582800,1582700,1582800,16818],[1582850,1582850,1582800,1582800,5595],[1582800,1582850,1582800,1582850,16497],[1582800,1582900,1582800,1582850,22006],[1582850,1583100,1582850,1583000,23351],[1583000,1583000,1582900,1582900,16029],[1582900,1582900,1582700,1582700,9518],[1582700,1582800,1582700,1582750,18006],[1582800,1582900,1582600,1582600,14751],[1582550,1582600,1582400,1582600,17864],[1582600,1582700,1582590,1582590,43991],[1582600,1582600,1582500,1582550,7587],[1582500,1582900,1582500,1582900,31177],[1582800,1582850,1582550,1582590,34605],[1582500,1582800,1582500,1582800,16857],[1582900,1583200,1582800,1583200,17963],[1583200,1583200,1583050,1583100,23309],[1583100,1583150,1583000,1583050,58620],[1583050,1583100,1582950,1582950,43192],[1582950,1583000,1582950,1583000,18481],[1583000,1583050,1582800,1582800,22105],[1582810,1582850,1582600,1582600,22874],[1582700,1582900,1582700,1582900,47013],[1582900,1582900,1582800,1582900,21451],[1582900,1583100,1582900,1583100,59348],[1583100,1583100,1582900,1583000,31461],[1583000,1583200,1583000,1583100,14794],[1583000,1583050,1582900,1582900,14033],[1582900,1583000,1582800,1582850,12275],[1582890,1582900,1582700,1582700,38421],[1582700,1582900,1582690,1582900,84910],[1583000,1583100,1582700,1582900,34252],[1582850,1583000,1582850,1582900,10856],[1582800,1582900,1582700,1582700,16931],[1582800,1582900,1582790,1582800,9963],[1582800,1582800,1582650,1582800,20931],[1582800,1582900,1582700,1582750,18229],[1582710,1583050,1582710,1583050,23025],[1583000,1583000,1582700,1582700,26176],[1582600,1582800,1582600,1582750,745071],[1582800,1583100,1582800,1583000,25171],[1583100,1583350,1583100,1583300,18634],[1583300,1583400,1583200,1583300,77510],[1583350,1583400,1583200,1583200,39900],[1583200,1583300,1583100,1583300,58122],[1583200,1583400,1583200,1583300,16796],[1583200,1583300,1583050,1583200,29708],[1583100,1583200,1583000,1583100,431931],[1583000,1583000,1582600,1582800,41924],[1582900,1583000,1582800,1583000,41099],[1583100,1583300,1583050,1583200,32299],[1583200,1583300,1583150,1583250,52042],[1583200,1583500,1583200,1583450,94091],[1583500,1583600,1583350,1583550,119124],[1583550,1583700,1583350,1583600,89218],[1583650,1583700,1583600,1583700,20062],[1583650,1584000,1583600,1583950,116596],[1583900,1584200,1583800,1584000,221434],[1584000,1584000,1583700,1583900,123039],[1583900,1584250,1583900,1584000,68309],[1584000,1584300,1584000,1584300,77423],[1584200,1584300,1584100,1584150,38028],[1584150,1584600,1584150,1584500,86202],[1584500,1585200,1584400,1584900,243040],[1584850,1585200,1584810,1585200,74377],[1585200,1585250,1585000,1585100,145146],[1585050,1585100,1585000,1585100,174210],[1585050,1585050,1584600,1584600,149402],[1584600,1584800,1584400,1584600,185875],[1584550,1584900,1584500,1584750,732519],[1584750,1584900,1584400,1584500,260935],[1584500,1584600,1584400,1584550,386976],[1584550,1584800,1583900,1584700,975090]];
+let disposeLesson=null;
+function closeLesson(){if(disposeLesson){disposeLesson();disposeLesson=null}}
+function replayData(input,bp){
+  let volume=0,weighted=0,qty=0,cash=25000,open=null,paid=0;
+  const trades=[],frames=[],start=570,fee=(q,p)=>Math.abs(q)*(.0005+p*bp/10000);
+  for(let i=0;i<input.length;i++){
+    const row=input[i], [o,h,l,c]=row.slice(0,4).map(n=>n/1e4),vol=row[4],t=start+i+1;
+    weighted+=(row[1]+row[2]+row[3])*vol;volume+=vol;
+    const v=weighted/(30000*volume),prior=qty,held=open?t-open.t:0,end=t===960;
+    const mark=cash+qty*c,estimate=mark-fee(qty,c);
+    const side=Math.sign(Math.round((c-v)*1e8)),target=end?0:side||Math.sign(qty);
+    const change=target!==Math.sign(qty);
+    let exec=null,closed=null,paidNow=0;
+    if(change){
+      const n=target*Math.floor(Math.round(estimate*1e4)/row[3]+1e-9);
+      exec=end?c:input[i+1][0]/1e4;
+      if(open){
+        const f=fee(qty,exec);
+        cash+=qty*exec-f;paidNow+=f;
+        const gross=qty*(exec-open.p);
+        closed={...open,end:t,out:exec,gross,net:gross-f-open.f,cost:f+open.f,balance:cash};
+        trades.push(closed);open=null;
+      }
+      qty=n;
+      if(qty){
+        const f=fee(qty,exec);
+        cash-=qty*exec+f;paidNow+=f;
+        open={i,t,p:exec,q:qty,f};
+      }
+    }
+    paid+=paidNow;
+    const price=exec??c,eq=cash+qty*price;
+    frames.push({i,t,o,h,l,c,vol,v,volume,side,qty,prior,held,end,exec,closed,estimate,paidNow,paid,price,eq,open,mark,
+      name:end?'Cierra el día':change?(prior?'Gira a ':'Abre ')+(qty>0?'largo':'corto'):'Mantiene el '+(qty>0?'largo':'corto')});
+  }
+  return {frames,trades};
+}
+function openLesson(){
+  const baseline=replayData(lessonBars,0),stress=replayData(lessonBars,1);
+  const np=p=>money(p,Math.abs(Math.round(p*100)-p*100)<1e-7?2:4);
+  const signed=n=>(n>0?'+':'')+money(n);
+  const duration=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
+  const position=q=>q?(q>0?'Largo':'Corto')+' · '+Math.abs(q):'Sin posición';
+  const normal=(p,v)=>Math.abs(p-v)<.0006?5:3;
+  const pin=(i,text)=>`<button data-jump="${i}"><time>${hh(i+571)}</time><span>${text}</span></button>`;
+  let i=0,bp=0,series=baseline,timer=null,zoom=false;
+  const ends=[0,1,4,7,149,389];
+  put('content',`<section id="lesson">
+    <div class="walkTop"><div><h2>Una sesión de QQQ <span>· 2 ene 2018</span></h2><p>Cuenta nueva de $25.000 · Hora de Nueva York · Comisión de $0,0005 por acción y lado</p></div>
+    <div class="walkSwitch" role="group" aria-label="Deslizamiento del ejemplo"><button data-bp="0">Sin slippage</button><button data-bp="1">0,01 % por lado</button></div></div>
+    <div class="walkPins" aria-label="Momentos de la sesión">${pin(0,'Compra')+pin(1,'Gira a corto')+pin(4,'Mantiene')+pin(7,'Vuelve a largo')+pin(149,'Sigue largo')+pin(389,'Cierra todo')}</div>
+    <article class="walkCard">
+      <div class="walkControls">
+        <div id="walkTime"></div>
+        <div class="walkButtons"><button id="walkBack" aria-label="Retroceder un minuto">−1 min</button>
+        <button id="walkPlay">▶ Reproducir</button><button id="walkNext" aria-label="Avanzar un minuto">+1 min</button>
+        <button id="walkSkip">Siguiente →</button></div>
+        <label class="walkSpeed"><select id="walkSpeed" aria-label="Velocidad de reproducción"><option value="fast">Resumen</option><option value="slow">Minuto a minuto</option></select></label>
+      </div>
+      <div class="walkRange"><time>09:31</time><input aria-label="Minuto de la sesión" id="walkRange" type="range" min="0" max="389" step="1" value="0"><time>16:00</time></div>
+      <div class="walkGrid">
+        <div class="walkPlot">
+          <div class="walkChartTop"><div id="walkCompare"></div><button id="walkZoom">Ver día completo</button></div>
+          <div id="walkGraph" role="group" aria-label="Gráfico interactivo de QQQ"></div>
+          <div id="walkHint"></div>
+        </div>
+        <div id="walkInfo" role="status" aria-live="polite"></div>
+      </div>
+      <div class="walkWallet" id="walkWallet"></div>
+    </article>
+    <div class="walkDuo">
+      <article><h2>¿Qué dice esta vela?</h2><div id="walkBar"></div></article>
+      <article><h2>Prueba una señal</h2><p>Elige la posición y dónde cierra la vela. La decisión depende de esas dos cosas.</p>
+        <div id="walkLab">
+        <div><small>Antes de la señal</small><div class="walkTri"><button data-from="0">Sin posición</button><button data-from="1">Largo</button><button data-from="-1">Corto</button></div></div>
+        <div><small>Cierre frente al VWAP</small><div class="walkTri"><button data-rel="1">Por encima</button><button data-rel="0">Igual</button><button data-rel="-1">Por debajo</button></div></div>
+        <div id="walkAnswer" aria-live="polite"></div><button id="walkMatch">Usar la vela seleccionada</button>
+        </div>
+      </article>
+    </div>
+    <article id="walkLedger"></article>
+    <article class="walkRules"><h2>Las reglas que sigue el backtest</h2>
+      <div class="walkRuleGrid">
+      <div><h3>1 · Apertura</h3><p>QQQ y TQQQ se prueban por separado. A las 09:30 se reinicia el VWAP de cada ETF. Se excluye el premercado. La primera decisión llega a las 09:31, con la primera vela cerrada y volumen acumulado positivo.</p></div>
+      <div><h3>2 · Entrada</h3><p>Cierre por encima del VWAP, largo. Por debajo, corto. Una mecha que toca o cruza la línea durante el minuto no dispara la orden. Si el cierre empata, mantienes la posición que tenías o sigues fuera.</p></div>
+      <div><h3>3 · Cantidad y precio</h3><p>El objetivo es usar el 100 % del patrimonio disponible. Al girar se estima el saldo tras cerrar la posición y pagar los costos. Se divide por el cierre de señal y se toman acciones enteras. Si ya no cabe una acción, se liquida la posición previa y se detiene la prueba.</p></div>
+      <div><h3>4 · Ejecución</h3><p>La orden se simula en la apertura siguiente. Puede diferir del cierre que decidió la cantidad. La vela de 09:31 a 09:32 empieza a las 09:31 y MultiCharts la etiqueta 09:32. Cada compra y venta paga su costo.</p></div>
+      <div><h3>5 · Duración y giro</h3><p>Si el cierre sigue del mismo lado, se conserva la cantidad. Un cierre al otro lado cierra la posición y abre la contraria al mismo precio simulado. Una operación puede durar un minuto o seguir hasta el cierre. La base no fija objetivo de ganancia ni stop del 1 %.</p></div>
+      <div><h3>6 · Fin de sesión</h3><p>La última vela tiene prioridad. A las 16:00, o a las 13:00 en una sesión reducida, se cierra lo que quede al precio de cierre y se termina el día con cero acciones. No se abre otra posición en esa vela.</p></div>
+      </div>
+      <div class="walkNote"><b>Alcance del ejemplo.</b> Es un día histórico con saldo inicial independiente y tamaño base. Los filtros de Cartera se conservan aparte. El 0,01 % por lado es una prueba de estrés. El cierre como señal para el primer corto, los empates, las acciones enteras y la ejecución siguiente son criterios de esta réplica. El artículo deja dudas sobre estos detalles.</div>
+      <div class="walkMore"><button data-page="method">Datos y metodología →</button><button data-page="models">Costos y tamaño →</button><button data-page="home">Volver a Cartera →</button></div>
+    </article>
+    </section>`);
+  const root=$('lesson'), range=$('walkRange');
+  function valueCell(name,value,desc=''){return `<div><small>${name}</small><strong>${value}</strong><span>${desc}</span></div>`}
+  function explanation(x){
+    const {c,v,qty:q,prior:a,exec:p,closed:z}=x,n=Math.abs(q),before=Math.abs(a);
+    const side=x.side>0?'por encima':x.side<0?'por debajo':'justo en el nivel';
+    const label=x.side>0?'largo':'corto';
+    const sideLine=x.end?'Llegaron las 16:00. El horario de salida manda, aunque el cierre siga por encima del VWAP.':
+      'La vela cerró '+side+' del VWAP. '+(p===null?'Ya estás '+label+'. La cantidad se mantiene.':q>0?'La estrategia busca ganar si QQQ sube.':'La estrategia busca ganar si QQQ baja.');
+    const rows=[];
+    if(z) rows.push(a>0?`Vende <b>${before}</b> para cerrar el largo.`:`Recompra <b>${before}</b> para devolver las acciones prestadas y cerrar el corto.`);
+    if(p!==null&&q)rows.push(q>0?`Compra <b>${n}</b> para abrir el largo.`:`Vende <b>${n}</b> prestadas para abrir el corto.`);
+    if(p===null)rows.push(q>0?'Sigue con las mismas acciones. Solo saldrá si una vela cierra debajo del VWAP o acaba la sesión.':'Sigue debiendo las acciones. Las recomprará si una vela cierra arriba del VWAP o acaba la sesión.');
+    const when=x.end?'Venta al cierre':p===null?'Sin orden nueva':(q>0?'Compra ':'Venta ')+num(Math.abs(q-a))+' · apertura siguiente';
+    const extras=z?`<p class="walkClosed">Operación cerrada · ${duration(x.held)} <b class="${tone(z.net)}">${signed(z.net)} netos</b></p>`:'';
+    return `<div class="walkState" data-side="${Math.sign(q)}"><small>${position(a)} &nbsp;→&nbsp; ${position(q)}</small><h2>${x.name}</h2></div>
+      <p>${sideLine}</p><div class="walkOrder"><div><strong>${when}</strong><b>${p===null?'':np(p)}</b></div>${rows.map((s,j)=>`<p><span>${j+1}</span>${s}</p>`).join('')}</div>
+      ${extras}${p!==null&&q?`<p class="walkSizing">Cantidad · ${money(x.estimate)} ÷ ${np(c)} → <b>${n} acciones enteras</b></p>`:''}`;
+  }
+  function candle(x){
+    const y=p=>24+116*(x.h-p)/Math.max(.00001,x.h-x.l),up=x.c>=x.o,col=up?'var(--good)':'var(--bad)';
+    const pt=(x.h+x.l+x.c)/3;
+    return `<div class="walkCandle">
+      <svg aria-hidden="true" viewBox="0 0 86 164"><path stroke="${col}" stroke-width="2.5" d="M43 24V140"/><rect x="28" y="${Math.min(y(x.o),y(x.c))}" width="30" height="${Math.max(2,Math.abs(y(x.c)-y(x.o)))}" fill="${col}" rx="1"/>
+      <path stroke="#8597ab" stroke-dasharray="3 2" d="M3 ${y(x.o)}H28 M58 ${y(x.c)}H83 M26 24H60 M26 ${y(x.l)}H60"/>
+      <text x="43" y="14" text-anchor="middle" fill="currentColor" font-size="11">Máximo</text><text x="43" y="156" text-anchor="middle" fill="currentColor" font-size="11">Mínimo</text></svg>
+      <div><div class="walkCaption">${hh(x.t-1)} – ${hh(x.t)} · 1 minuto</div>
+      ${[['Apertura','primer precio',x.o],['Máximo','más alto',x.h],['Mínimo','más bajo',x.l],['Cierre','último precio',x.c],['Volumen','acciones',x.vol]].map(([a,b,v])=>`<div class="walkLine"><span>${a} <i>· ${b}</i></span><b>${a==='Volumen'?num(v):np(v)}</b></div>`).join('')}</div></div>
+      <p>Cada minuto agrupa las compraventas de ese intervalo. El cuerpo une apertura y cierre. Las mechas llegan al máximo y al mínimo. El punto azul marca el cierre que se compara con el VWAP.</p>
+      <div class="walkCalc"><b>Precio típico de esta vela</b><div>(${np(x.h)} + ${np(x.l)} + ${np(x.c)}) ÷ 3 = ${money(pt,4)}</div>
+      <b>VWAP hasta las ${hh(x.t)} · ${money(x.v,4)}</b><p>${x.i===0?'Solo hay una vela. Su precio típico es el primer VWAP.':'Se multiplica cada precio típico por el volumen de su minuto. Se suman esos importes desde las 09:30 y se dividen entre las '+num(x.volume)+' acciones acumuladas. Las velas con más volumen pesan más.'}</p></div>`;
+  }
+  function plot(){
+    const graph=$('walkGraph'),w=Math.round(graph.clientWidth)||700,mobile=w<520,h=mobile?215:266;
+    const len=zoom?390:mobile?11:20,a=Math.min(390-len,Math.max(0,i-Math.floor(len*.59))),b=a+len;
+    graph.dataset.start=a;graph.dataset.length=len;
+    const arr=series.frames.slice(a,b),high=Math.max(...arr.map(x=>Math.max(x.h,x.v))),low=Math.min(...arr.map(x=>Math.min(x.l,x.v)));
+    const pad=mobile?54:63,dist=(w-pad-6)/len,X=j=>6+dist*(j+.5),Y=p=>30+(h-78)*(high-p)/(high-low||1);
+    const cx=X(i-a),x=series.frames[i],line=k=>arr.map((z,j)=>X(j)+','+Y(z[k])).join(' ');
+    let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="${hh(x.t)}. Cierre ${np(x.c)}, VWAP ${money(x.v,4)}. ${x.name}.">`;
+    for(let k=0;k<=4;k++){
+      const n=low+(high-low)*k/4;
+      s+=`<path d="M5 ${Y(n)}H${w-pad}" stroke="#223547"/><text x="${w-5}" y="${Y(n)+4}" text-anchor="end">${num(n,2)}</text>`;
+    }
+    if(!zoom)for(let j=0;j<len;j++){
+      const z=arr[j],col=z.c>=z.o?'#48dfbc':'#ff8586',ww=Math.min(18,dist*.58);
+      s+=`<g opacity="${z.i>i?.38:1}"><line x1="${X(j)}" x2="${X(j)}" y1="${Y(z.h)}" y2="${Y(z.l)}" stroke="${col}" stroke-width="1.6"/><rect x="${X(j)-ww/2}" y="${Y(Math.max(z.c,z.o))}" width="${ww}" height="${Math.max(1.9,Math.abs(Y(z.c)-Y(z.o)))}" fill="${col}" rx="1"/></g>`;
+    }
+    s+=`<polyline points="${line('c')}" stroke="#85baff" fill="none" stroke-width="${zoom?1.7:1.25}" opacity="${zoom?1:.7}"/><polyline points="${line('v')}" stroke="#ffd44f" fill="none" stroke-width="2.5"/>`;
+    for(let j=0;j<len;j++){
+      const z=arr[j],xx=X(j);
+      if(!zoom){
+        s+=`<circle cx="${xx}" cy="${Y(z.c)}" r="2.9" fill="#8ec5ff" stroke="#122334"/>`;
+        if(z.exec!==null){
+          const isBuy=z.qty>z.prior,top=isBuy?Y(z.l)+13:Y(z.h)-13;
+          s+=`<path transform="translate(${xx} ${top}) scale(1 ${isBuy?1:-1})" d="M0 -8 L7 3 H3 V8 H-3 V3 H-7Z" fill="${isBuy?'#48dfbc':'#ff8586'}"/>`;
+        }
+      }
+      if((zoom?(z.t%60===0||z.i===0):j%(mobile?3:2)===0)&&Math.abs(cx-xx)>46)
+        s+=`<text x="${Math.max(22,xx)}" y="${h-9}" text-anchor="middle">${hh(z.t)}</text>`;
+    }
+    const xx=Math.max(30,cx);
+    s+=`<line x1="${cx}" y1="6" x2="${cx}" y2="${h-26}" stroke="#f0f5fe" stroke-dasharray="3 4"/><circle cx="${cx}" cy="${Y(x.v)}" r="4.2" fill="#ffd44f" stroke="#131d29"/><circle cx="${cx}" cy="${Y(x.c)}" r="5.2" fill="#7abaff" stroke="white" stroke-width="1.5"/><rect x="${xx-27}" y="${h-24}" width="54" height="22" rx="4" fill="#2a4863"/><text x="${xx}" y="${h-9}" text-anchor="middle" style="fill:white">${hh(x.t)}</text></svg>`;
+    graph.innerHTML=s;
+    $('walkZoom').textContent=zoom?'Ver velas':'Ver día completo';
+    put('walkHint',zoom?'Toca la línea para ir a otro minuto. Azul indica el cierre y amarillo el VWAP.':'Toca una vela para verla. ↑ Compra  ·  ↓ Venta  ·  Las velas atenuadas son posteriores.');
+  }
+  let from=0,rel=1;
+  function lab(){
+    for(const k of ['from','rel'])for(const el of root.querySelectorAll('[data-'+k+']'))el.setAttribute('aria-pressed',+el.dataset[k]===(k==='from'?from:rel));
+    const after=rel||from;
+    const action=!rel?(from?'Conservas la posición.':'Esperas sin abrir posición.'):from===rel?'Mantienes la misma cantidad.':from===1?'Vendes lo que tienes y vendes acciones prestadas para abrir el corto.':from===-1?'Recompras para cerrar el corto y compras para abrir un largo.':rel>0?'Compras acciones para abrir un largo.':'Vendes acciones prestadas para abrir un corto.';
+    const text=s=>s===1?'Largo':s===-1?'Corto':'Sin posición';
+    put('walkAnswer',`<b>${text(from)} → ${text(after)}</b><p>${action}</p><p>${from===after?'No hay orden.':'Se ejecuta al abrir el siguiente minuto si hay capital.'} Al cierre del día siempre sales.</p>`);
+  }
+  function ledger(){
+    put('walkLedger',`<h2>Las tres operaciones del día</h2><p>Selecciona una entrada o una salida para verla en el gráfico. Las cifras incluyen los costos del ejemplo.</p>
+      <div class="walkTrades">${series.trades.map((t,j)=>`<div><small>${j+1} · ${t.q>0?'Largo':'Corto'} · ${duration(t.end-t.t)}</small>
+      <div class="walkSteps"><button data-jump="${t.i}">Entrada · ${hh(t.t)}<b>${np(t.p)}</b></button><span>→</span><button data-jump="${t.end-571}">Salida · ${hh(t.end)}<b>${np(t.out)}</b></button></div>
+      <div class="walkLine">Bruto <b>${signed(t.gross)}</b></div><div class="walkLine">Costos <b>${money(t.cost,4)}</b></div>
+      <div class="walkLine">Neto <b class="${tone(t.net)}">${signed(t.net)}</b></div></div>`).join('')}</div>
+      <p><b>Al cerrar el día</b> · ${money(series.frames.at(-1).eq)} de patrimonio. El deslizamiento del 0,01 % por lado reduce la ganancia de ${money(baseline.frames.at(-1).eq-25000)} a ${money(stress.frames.at(-1).eq-25000)} en esta sesión. Las órdenes se simulan al precio de referencia y los costos se descuentan en dinero.</p>`);
+  }
+  function show(){
+    const x=series.frames[i],delta=x.eq-25000;
+    range.value=i;range.setAttribute('aria-valuetext',hh(x.t)+' · '+x.name);
+    $('walkBack').disabled=i===0;$('walkNext').disabled=i===389;
+    $('walkSkip').textContent=i===389?'Al inicio ↺':'Siguiente →';
+    for(const el of root.querySelectorAll('.walkPins button'))el.setAttribute('aria-pressed',+el.dataset.jump===ends.filter(n=>n<=i).at(-1));
+    for(const el of root.querySelectorAll('[data-bp]'))el.setAttribute('aria-pressed',+el.dataset.bp===bp);
+    put('walkTime',`<time>${hh(x.t)}</time><b class="${tone(x.qty)}">${x.name}</b>`);
+    put('walkCompare',`<span>Cierre <b>${np(x.c)}</b></span> <strong>${x.side>0?'&gt;':x.side<0?'&lt;':'='}</strong> <span>VWAP <b>${money(x.v,normal(x.c,x.v))}</b></span>`);
+    plot();put('walkInfo',explanation(x));
+    put('walkWallet',valueCell('Acciones',plus(x.qty,0),x.qty?(x.qty<0?'Prestadas':'En cartera')+' · '+(x.t===x.open.t?'Recién abierta':duration(x.t-x.open.t)):'Sin posición')+
+      valueCell('Valor de posición',money(Math.abs(x.qty)*x.price),x.qty?num(Math.abs(x.qty))+' × '+np(x.price):'Todo en efectivo')+
+      valueCell('Patrimonio',money(x.eq),'Costos pagados '+money(x.paid,4))+
+      valueCell('Resultado del día',`<b class="${tone(delta)}">${signed(delta)}</b>`,x.end?'Neto al cierre':'Incluye la posición abierta'));
+    put('walkBar',candle(x));from=Math.sign(x.prior);rel=x.side;
+    $('walkMatch').disabled=x.end;$('walkMatch').textContent=x.end?'A las 16:00 siempre se cierra':'Usar la vela seleccionada';
+    lab();
+  }
+  function pause(){
+    clearTimeout(timer);timer=null;
+    $('walkPlay').textContent=i===389?'↺ Repetir':'▶ Reproducir';
+  }
+  function seek(n){i=Math.min(389,Math.max(0,n));pause();show()}
+  function run(){
+    $('walkPlay').textContent='Ⅱ Pausa';
+    timer=setTimeout(()=>{
+      const jump=$('walkSpeed').value==='fast'&&i>=10?15:1;
+      i=Math.min(i+jump,ends.find(k=>k>i)??389);show();
+      if(i===389)pause();else run();
+    },ends.includes(i)?2600:$('walkSpeed').value==='slow'?1150:740);
+  }
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const d=b.dataset;
+    if(d.jump!=null){seek(+d.jump);if(b.closest('#walkLedger'))$('walkTime').scrollIntoView({block:'start'});return}
+    if(d.bp!=null){bp=+d.bp;series=bp?stress:baseline;pause();ledger();show();return}
+    if(d.from!=null||d.rel!=null){pause();from=+(d.from??from);rel=+(d.rel??rel);lab();return}
+    switch(b.id){
+      case 'walkMatch':show();break;
+      case 'walkBack':seek(i-1);break;
+      case 'walkNext':seek(i+1);break;
+      case 'walkSkip':seek(ends.find(k=>k>i)??0);break;
+      case 'walkPlay':if(timer)pause();else{if(i===389)seek(0);run()}break;
+      case 'walkZoom':zoom=!zoom;plot();break;
+    }
+  });
+  range.oninput=()=>seek(+range.value);
+  const graph=$('walkGraph');
+  graph.onclick=e=>{
+    const box=graph.getBoundingClientRect(),w=graph.clientWidth,n=+graph.dataset.length;
+    const index=Math.min(n-1,Math.max(0,Math.floor((e.clientX-box.left-6)/(w-(w<520?54:63)-6)*n)));
+    seek(+graph.dataset.start+index);
+  };
+  const ro=new ResizeObserver(()=>{if(graph.isConnected)plot()});ro.observe(graph);
+  const hide=()=>{if(document.hidden)pause()};
+  document.addEventListener('visibilitychange',hide);
+  disposeLesson=()=>{clearTimeout(timer);ro.disconnect();document.removeEventListener('visibilitychange',hide)};
+  ledger();show();
 }
 
 function feeGuide(){
