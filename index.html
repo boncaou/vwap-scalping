@@ -348,7 +348,7 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 #official a{color:#99acff}#official strong{color:#f1f5fb}#official .mcMicro{color:#9bafc6;font-size:12px}
 #official #nativeSlot{margin:15px 0 0}#official .pending{display:none}
 @media(max-width:640px){#official .mcSurface{padding:13px 12px}#official .mcBadge{white-space:normal}#official .mcScroll td{font-size:12px}}
-</style>
+</style><div class="mcLinks" style="margin:0 0 12px"><a id="mcOther" href="./con-slippage/?seccion=multicharts">Ver los informes con un 0,01 % de deslizamiento por lado ↗</a></div>
 <article class="mcSurface">
 <div class="mcTitle"><h2>MultiCharts · Base del estudio</h2><span class="mcBadge">125.168 de 125.168 operaciones conciliadas</span></div>
 <p>Dos cuentas de US$25.000. Cada informe comprende 2011–2025 con una comisión de US$0,0005 por acción y por lado y <strong>cero deslizamiento</strong>. La extensión de 2026 usa barras exportadas de MultiCharts y se calcula por separado en Cartera. Los filtros no cambian los dos informes originales.</p>
@@ -1443,6 +1443,9 @@ function otherAccount(j,raw,extra,coverage){
   return peer;
 }
 function openView(args){
+  if(args.get('seccion')==='multicharts')page='native';
+  const selector=$('mc-native-report')?.shadowRoot?.getElementById('books');
+  selector?.addEventListener('change',()=>linkReport(Number(selector.value)));
   const initial=document.body.dataset.slip;
   if(initial){sc=initial==='sin'?0:2;win=7}
   const w=routes.indexOf(args.get('periodo'));
@@ -1454,8 +1457,19 @@ function openView(args){
   if(amounts.includes(Number(args.get('capital'))))capital=Number(args.get('capital'));
   if(/^[0-5]$/.test(args.get('tamano')||''))mode=Number(args.get('tamano'));
 }
+function linkReport(index){
+  const link=$('mcOther');
+  if(!link)return;
+  const url=new URL(link.href);
+  url.searchParams.set('etf',funds[index]||funds[sym]);
+  link.href=url.href;
+}
 function updateViews(){
   $('slipViews').hidden=page==='native';
+  if(page==='native'&&$('mcOther')){
+    const reader=$('mc-native-report')?.shadowRoot;
+    linkReport(reader?.getElementById('tabs')?.childElementCount?Number(reader.getElementById('books').value):sym);
+  }
   const offline=location.protocol==='file:';
   const base=document.body.dataset.slip?'../':'./';
   const commonArgs=new URLSearchParams({periodo:routes[win]});
