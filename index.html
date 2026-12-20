@@ -233,17 +233,97 @@ button:disabled,select:disabled{opacity:.55;cursor:not-allowed}
   #phaseLegend .phase-key::before{width:6px;height:6px}
 }
 @media print{#phaseLegend .phase-asof{display:flex}#plot{--phase-h:27px}}
+
+/* Separate entry points share the same input controls, calendar and cost model. */
+#slipViews{display:flex;align-items:center;gap:16px;margin:0 0 9px}
+#slipViews[hidden]{display:none}
+.slipLinks{display:inline-grid;grid-template-columns:1fr 1fr;gap:3px;flex-shrink:0;border:1px solid #32465a;
+  background:#0c1520;padding:3px;border-radius:7px}
+.slipLinks a{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:650;font-size:13px;
+  color:var(--sub);border-radius:4px;text-decoration:none;padding:6px 13px;white-space:nowrap}
+.slipLinks a small{letter-spacing:0;font:12px var(--mono);color:var(--muted);text-transform:none}
+.slipLinks a:hover{color:white;background:#192b3d}
+.slipLinks a[aria-current]{background:var(--accent);color:#111922}
+.slipLinks a[aria-current] small{color:#2d251b}
+.slipLinks a:focus-visible,.assetPick:focus-visible{outline:2px solid #9bd8ff;outline-offset:2px}
+#slipText,.accHead span,.accCost{color:var(--muted);font-size:12px}
+#accounts{padding:0;overflow:hidden;margin-bottom:13px;break-inside:avoid}
+#pairSummary[aria-busy=true]{position:relative}
+#pairSummary[aria-busy=true] #accounts{visibility:hidden}
+#pairSummary[aria-busy=true]:not(:empty)::after{content:"Actualizando ambas cuentas…";position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.accHead{gap:2px 16px;padding:11px 17px 0}
+.accCost{padding:1px 17px 10px;color:var(--sub)}
+.accRow{display:grid;grid-template-columns:7% 1fr 1.12fr 1.12fr 1.09fr .9fr;
+  gap:4px 12px;padding:9px 17px 10px;border-top:1px solid var(--line);align-items:center}
+.accRow.isSelected{background:#142232;box-shadow:inset 3px 0 0 var(--accent)}
+.assetPick{justify-self:start;text-align:left;font:700 15px var(--mono);white-space:nowrap}
+.accCell{min-width:0;text-align:right}
+.accCell small{font-size:10.5px;letter-spacing:.55px;line-height:1.4}
+.accCell strong{font:600 clamp(14px,1.15vw,18px)/1.45 var(--mono);overflow-wrap:anywhere;letter-spacing:-.3px}
+.accEnd strong{font-size:14px;color:var(--sub)}
+.accEnd.halted strong{color:var(--accent)}
+.accNote{grid-column:1/-1;color:var(--muted);font-size:12px;max-width:none;line-height:1.4;margin:0}
+.accNote b{color:var(--accent);font-weight:600}
+@media(max-width:1030px){
+  .accRow{grid-template-columns:66px 1fr 1.2fr 1.2fr 1fr 94px;gap:5px 8px;padding:9px 12px}
+  .accHead,.accCost{padding-left:12px;padding-right:12px}
+  .accCell small{font-size:10px;letter-spacing:.2px}
+  .accCell strong{font-size:13px}
+  .accEnd strong{font-size:12px}
+  .assetPick{font-size:14px}
+}
+@media(max-width:830px){
+  #slipViews{display:grid;gap:4px;margin-bottom:9px}
+  #slipText{font-size:11.5px}
+  .accRow{grid-template-columns:60px repeat(2,minmax(0,1fr)) minmax(86px,.7fr);gap:7px}
+  .assetPick{grid-column:1;grid-row:1/3}
+  .accEnd{grid-column:4;grid-row:1/3}
+  .accCell strong{font-size:14px}
+  .accEnd strong{font-size:12.5px}
+}
+@media(max-width:600px){
+  main.wrap{display:flex;flex-direction:column}
+  main.wrap>*{min-width:0}
+  .intro,#slipViews,#pairSummary{order:-1}
+  .slipLinks{min-width:0}
+  .slipLinks a{display:block;text-align:center;font-size:13px;padding:5px 6px}
+  .slipLinks a small{font-size:11px;line-height:1.25}
+  #slipText{font-size:11px}
+  #accounts{margin-bottom:10px}
+  .accHead{padding-top:9px}
+  .accHead h2{font-size:15px}
+  .accHead span,.accCost{font-size:11px}
+  .accCost{padding-bottom:8px}
+  .accRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px}
+  .assetPick{grid-column:1;grid-row:1}
+  .accEnd{grid-column:2;grid-row:1;display:flex;align-items:center;gap:5px;justify-content:flex-end;flex-wrap:wrap}
+  .accEnd small{text-transform:none;font-size:11px}
+  .accStart,.accNet{text-align:left}
+  .accCell strong{font-size:clamp(12px,3.75vw,16px)}
+  .accEnd strong{font-size:12px}
+  .accNote{font-size:11.5px;margin-top:2px}
+}
+@media print{
+  #slipViews{display:none!important}
+  #accounts .assetPick{display:block!important}
+  .accCell strong{font-size:13px}
+}
 </style></head><body>
 <header><div class="wrap top"><div class="logo"><svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17v18M19 4v27M31 9v18"/><path stroke-width="7" d="M7 21v9M19 10v15M31 12v7"/></svg><b>VWAP</b></div><div id="headerDate">SIMULACIÓN HISTÓRICA &nbsp; · &nbsp; USD</div><button id="print" class="small">Imprimir / PDF</button></div></header>
 <main class="wrap">
 
 <div class="row intro"><div><div class="row hrow"><h1>VWAP Scalping</h1><span class="tag" id="tag">QQQ</span></div><div class="muted sub"><span class="subtitle">Seguimiento de tendencia intradía</span><span id="subtitle"></span></div></div>
 <div class="segments" id="period" aria-label="Tramo del backtest"><button data-win="0" class="on">Completa</button><button data-win="1" title="Dentro de muestra, de 2011 a 2020">IS <span>2011–20</span></button><button data-win="3" title="Fuera de muestra con el saldo de 2020">OOS <span>2021–25</span></button><button data-win="6" title="Extensión continua de 2026">2026</button><button data-win="4">Estudio</button></div></div>
+<div id="slipViews" aria-label="Dashboards de ejecución">
+  <div class="slipLinks"><a id="slipOn" href="?costos=deslizamiento">Con slippage <small>0,01 % por lado</small></a><a id="slipOff" href="?costos=estudio">Sin slippage <small>0 % por lado</small></a></div>
+  <div id="slipText"></div>
+</div>
 <div class="presets"><span>ESCENARIOS</span><button id="resetStudy">Base del estudio</button><button data-cost="1">Estudio + 0,005 %</button><button data-cost="2" class="chosen">Estudio + 0,01 %</button><button data-cost="8">Porcentual · 0,135 %</button><button data-cost="11">Estrés ×2</button><button id="edit">Editar costos</button><button id="validationBtn" data-page="validation">Pruebas y límites ↗</button></div>
 <div class="row options"><label>ETF<select id="fund"><option value="0">QQQ</option><option value="1">TQQQ</option></select></label><label>Capital inicial<select id="capital"></select></label><label>Tamaño<select id="size"></select></label><label>Costos por lado<select id="cost"></select></label><label>Período<select id="scope"></select></label><label>Datos<select id="source"><option value="0">Fuente única</option><option value="1">Sesiones recuperadas</option></select></label><div id="note"></div></div>
 <form id="customFields" hidden autocomplete="off"><label>Comisión · USD/acción<input id="feeUsd" inputmode="decimal"></label><label>Comisión · %<input id="feePct" inputmode="decimal"></label><label>Deslizamiento · USD/acción<input id="slipUsd" inputmode="decimal"></label><label>Deslizamiento · %<input id="slipPct" inputmode="decimal"></label><button id="apply" type="submit">Aplicar costos</button><span id="invalid" role="status"></span><small>Se suman los cuatro cargos en cada compra y venta. Escribe 0 en los que quieras excluir. Para un punto básico escribe 0,01 en el campo de porcentaje.</small></form>
 <div id="activeNote"><span id="coverageNote"></span><button data-page="method">Ver detalle →</button></div>
 <nav id="nav" aria-label="Secciones"><button data-id="home" class="on">Cartera</button><button data-id="stats">Métricas</button><button data-id="trades">Operaciones <span id="count"></span></button><button data-id="models">Costos y tamaño</button><button data-id="ledger">Registro diario</button><button data-id="validation">Validación</button><button data-id="method">Metodología</button><button data-id="native">MultiCharts</button></nav>
+<div id="pairSummary" aria-live="polite" aria-atomic="true" hidden></div>
 <div id="printhead"></div>
 <div id="independent"><div id="context"></div><div id="content" aria-live="polite"><p class="loading">Preparando las series históricas…</p></div></div>
   <section id="official" hidden>
@@ -1098,10 +1178,7 @@ const closeOnly=(ds)=>{let peak=ds[0]?.[1];return ds.map(([date,before,equity])=
 const dayLink=day=>button(date(day),`data-page="trades" data-day="${day}"`,'inline');
 function start(){
   const args=new URLSearchParams(location.search);
-  const at=['completa','is','oos-nuevo','oos','estudio','2026-nuevo','2026','base'].indexOf(args.get('periodo'));
-  if(at!==-1)win=at;
-  if(args.get('etf')==='TQQQ')sym=1;
-  if(args.get('costos')==='estudio')sc=0;
+  openView(args);
   initSimulator();
   $('scope').innerHTML=options(periods,win);$('cost').innerHTML=options(slips,sc);
   for(const [select,fn] of [['source',v=>src=v],['fund',v=>sym=v],['scope',v=>win=v],['cost',v=>sc=v]])$(select).onchange=e=>{fn(+e.target.value);loadData()};
@@ -1112,11 +1189,14 @@ function start(){
   loadData()
 }
 function setButtons(){
+  updateViews();
   for(const b of document.querySelectorAll('#period button,.presets [data-cost],nav button')){
     const d=b.dataset,on=d.id?d.id===page:d.cost!=null?+d.cost===sc:+d.win===(win===2?3:win===5?6:win);
     b.classList.toggle(d.cost!=null?'chosen':'on',on);b.setAttribute('aria-pressed',String(on))
   }
   $('independent').hidden=page==='native';$('official').hidden=page!=='native';
+  $('pairSummary').hidden=!['home','models'].includes(page);
+  $('pairSummary').setAttribute('aria-busy',String(loading));
   for(const el of document.querySelectorAll('#period,.presets,.options'))el.hidden=page==='native';
   $('source').value=src;$('scope').value=win;$('cost').value=sc;$('fund').value=sym;paintSimulator();
   $('resetStudy').classList.toggle('chosen',isBasic()&&src===0&&sc===0);$('edit').classList.toggle('chosen',sc===custom);
@@ -1139,20 +1219,22 @@ async function loadData(){
     if(!daily.some(r=>r[0]===chosen))chosen=(daily.find(r=>r[0]==='2018-01-02')||daily[0])?.[0]||'';
     ptr=0;expanded=-1;month='';zoom='';rank=0;filterSide=filterResult=0;
     cachedKey="";cachedTrades=[];resetFilters();stats();loading=false;render()
-  }catch(err){console.error(err);$('content').innerHTML=alertBox('No se pudo abrir el archivo de datos. Usa una versión reciente de Chrome, Edge, Firefox o Safari con descompresión local.','stop')}
+  }catch(err){console.error(err);$('pairSummary').hidden=true;$('content').innerHTML=alertBox('No se pudo abrir el archivo de datos. Usa una versión reciente de Chrome, Edge, Firefox o Safari con descompresión local.','stop')}
 }
 
-function context(){
-  let note=summary[23]?alertBox(`<b>Capital insuficiente · ${stamp(summary[23])} ET.</b> ${daily.length?'Los límites de tamaño ya no permitían una acción. La curva y las métricas se detienen en esa fecha.':'La cuenta se detuvo antes del inicio de este tramo.'} ${button('Volver al estudio →','data-default="1"','inline')}`,'stop'):'';
+function context(showAccounts){
+  let note=summary[23]&&!showAccounts?alertBox(`<b>Parada · ${stamp(summary[23])} ET.</b> ${daily.length?'Los límites de tamaño ya no permitían una acción. La curva y las métricas se detienen en esa fecha.':'La cuenta se detuvo antes del inicio de este tramo.'} ${button('Volver al estudio →','data-default="1"','inline')}`,'stop'):'';
   if([2,3,5,6].includes(win)){
     const ext=win>=5,newAccount=win===2||win===5,year=ext?2026:2021;
     note+=alertBox(`<b>${ext?'Extensión de 2026':'OOS retrospectivo'}.</b> ${newAccount?'Cuenta nueva con '+money(capital,0)+' en '+year+'.':daily.length?'Se mantiene el saldo de '+(year-1)+' sin aportes.':'La cuenta anterior no llegó a '+year+'.'} ${ext?'Barras de un minuto exportadas de MultiCharts.':'El tramo coincide parcialmente con el estudio hasta septiembre de 2023.'} ${button(newAccount?'Ver cuenta continua':'Ver cuenta nueva', 'data-win="'+(newAccount?win+1:win-1)+'"','inline')}`,'info');
   }
-  return note+scenarioNote();
+  return note+scenarioNote(showAccounts);
 }
 function render(){
   setButtons();if(loading||page==='native')return;
-  put('context',context());
+  const showAccounts=page==='home'||page==='models';
+  put('pairSummary',showAccounts?accountComparison():'');
+  put('context',context(showAccounts));
   const empty=!daily.length&&['home','stats','trades','ledger'].includes(page),r=summary;
   const title=page==='home'||empty?'':`<div class="title"><b>${funds[sym]} &nbsp;·&nbsp; ${periods[win]}</b> &nbsp;·&nbsp; ${num(r[5]||0)} sesiones simuladas &nbsp;·&nbsp; ${num(r[14]||0)} operaciones &nbsp;·&nbsp; ${sources[src]}</div>`;
   const fn=({home,stats:statistics,trades,models:cost,ledger,validation,method:data})[page];
@@ -1168,6 +1250,7 @@ function handle(e){
   const b=e.target.closest('button,[data-trade],[data-row-cost]');if(!b||b.closest('#nativeSlot'))return;
   const d=b.dataset;
   if(d.default){$('resetStudy').click();return}
+  if(d.fund!=null){sym=Number(d.fund);page='home';loadData();return}
   if(d.day){goTrades(d.day);return}
   if(d.page||d.id){page=d.page||d.id;if((page==='models'||page==='validation')&&!allTables)loadData();else render();window.scrollTo(0,0);return}
   if(d.win!=null||d.cost!=null||d.src!=null||d.rowCost!=null){
@@ -1236,7 +1319,7 @@ const baseBook=(w,c=0,i=src)=>defaults[key(w,c,i)];
 const limits=windows26(metadata);
 const inputIds=['feeUsd','feePct','slipUsd','slipPct'];
 let mode=0,capital=25000,rate=makeRate(presetValues[2]),cacheId='',currentTape={},engineCache=new Map(),allTables=false;
-const params=(cost=sc)=>cost===6?(sym?[.005,0,0,.01]:[0,.125,0,.01]):presetValues[cost];
+const params=(cost=sc,asset=sym)=>cost===6?(asset?[.005,0,0,.01]:[0,.125,0,.01]):presetValues[cost];
 const isBasic=()=>mode===0&&capital===25000;
 const dec=n=>num(n,6).replace(/0+$/,'').replace(/,$/,'');
 const quote=(a,b)=>[a?'$'+dec(a)+'/acción':'',b?dec(b)+' %':''].filter(Boolean).join(' + ')||'$0';
@@ -1277,12 +1360,12 @@ function paintSimulator(){
   const [f,r,s,b]=params();
   put('note','Comisión '+quote(f,r)+' · Deslizamiento '+quote(s,b)+' por lado. '+button('Ejemplo de $25.000','data-page="models"','inline'));
 }
-function scenarioNote(){
+function scenarioNote(showAccounts=false){
   let msg='';
   if(mode>=2){
     msg=alertBox('<b>Variante con stop · '+sizes[mode]+'.</b> El 1 % es un presupuesto antes de costos. Los topes pueden reducirlo y los saltos de precio pueden superarlo. '+(daily.length?num(summary[24])+' stops, '+num(summary[25])+' con salto adverso. ':'')+button('Ver cálculo','data-page="method"','inline'),'info');
   }else if(mode===1)msg=alertBox('Se utiliza la mitad del patrimonio estimado al dar la señal. Se mantienen las salidas por VWAP y cierre de sesión.','info');
-  if(liq?.[4])msg+=alertBox('<b>Ejecución teórica.</b> Las órdenes superan todo el volumen en '+num(liq[4])+' de '+num(liq[0])+' minutos operados ('+pct(liq[5],false,3)+'). '+button('Ver capacidad','data-page="models"','inline'),liq[5]>=1?'stop':'info');
+  if(!showAccounts&&liq?.[4])msg+=alertBox('<b>Ejecución teórica.</b> Las órdenes superan todo el volumen en '+num(liq[4])+' de '+num(liq[0])+' minutos operados ('+pct(liq[5],false,3)+'). '+button('Ver capacidad','data-page="models"','inline'),liq[5]>=1?'stop':'info');
   return msg;
 }
 function modelDescription(){
@@ -1305,7 +1388,8 @@ function cacheScenario(c,source,dates,keep){
   }
 }
 async function loadScenario(id){
-  const [raw,extra,unique,mixed]=await Promise.all(['sym'+sym,'risk'+sym,'cov0'+sym,'cov1'+sym].map(common));
+  const other=1-sym;
+  const [raw,extra,unique,mixed,peerRaw,peerExtra,peerCoverage]=await Promise.all(['sym'+sym,'risk'+sym,'cov0'+sym,'cov1'+sym,'sym'+other,'risk'+other,'cov'+src+other].map(common));
   if(id!==version)return;
   const label=[sym,capital,mode].join('/');
   if(cacheId!==label){
@@ -1332,9 +1416,95 @@ async function loadScenario(id){
     if(!comps.some(c=>id0===src+'|'+params(c).join(',')))for(const row of set)delete row.daily;
   }
   if(engineCache.size>60)engineCache.clear();
+  const peer=otherAccount(other,peerRaw,peerExtra,peerCoverage);
+  accounts[sym]=accountSummary(book(),metadata.liq[key()],raw);
+  accounts[other]=peer[win];
   return [selectedDays,currentTape,covs[src],unique,compareDays];
 }
 let lastDraw=0;
+
+// Both portfolios follow the selected assumptions but never share funds.
+const accounts=[], peers=new Map();
+const routes=['completa','is','oos-nuevo','oos','estudio','2026-nuevo','2026','base'];
+function accountSummary(result,volume,raw){
+  const stop=result[23],prior=!result[2];
+  const signal=stop&&!prior&&mode===0?raw[stop.slice(0,10)]?.find(e=>hh(e[1])===stop.slice(11,16)):null;
+  return {result,volume,price:signal?signal[3]/10000:null};
+}
+function otherAccount(j,raw,extra,coverage){
+  const fee=params(sc,j);
+  const token=[j,capital,mode,src,...fee].join('/');
+  if(peers.has(token))return peers.get(token);
+  const days=Object.keys(raw).sort().filter(d=>coverage[d][0]);
+  const peer=runScenario(prepareTape(raw,extra,mode),days,fee,mode,capital,limits)
+    .map(x=>accountSummary(x.summary,x.liq,raw));
+  if(peers.size>=40)peers.delete(peers.keys().next().value);
+  peers.set(token,peer);
+  return peer;
+}
+function openView(args){
+  const initial=document.body.dataset.slip;
+  if(initial){sc=initial==='sin'?0:2;win=7}
+  const w=routes.indexOf(args.get('periodo'));
+  if(w!==-1)win=w;
+  if(args.get('etf')==='TQQQ')sym=1;
+  if(args.get('costos')==='estudio')sc=0;
+  if(args.get('costos')==='deslizamiento')sc=2;
+  if(args.get('datos')==='recuperados')src=1;
+  if(amounts.includes(Number(args.get('capital'))))capital=Number(args.get('capital'));
+  if(/^[0-5]$/.test(args.get('tamano')||''))mode=Number(args.get('tamano'));
+}
+function updateViews(){
+  $('slipViews').hidden=page==='native';
+  const offline=location.protocol==='file:';
+  const base=document.body.dataset.slip?'../':'./';
+  const commonArgs=new URLSearchParams({periodo:routes[win]});
+  if(sym)commonArgs.set('etf',funds[sym]);
+  if(src)commonArgs.set('datos','recuperados');
+  if(mode)commonArgs.set('tamano',mode);
+  if(capital!==25000)commonArgs.set('capital',capital);
+  if(page==='models')commonArgs.set('seccion','costos');
+  for(const [id,which,code] of [['slipOn','con',2],['slipOff','sin',0]]){
+    const link=$(id),q=new URLSearchParams(commonArgs);
+    if(offline)q.set('costos',code?'deslizamiento':'estudio');
+    link.href=(offline?'':base+which+'-slippage/')+'?'+q.toString();
+    if(sc===code)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+  }
+  const customView=sc!==2&&sc!==0;
+  $('slipText').textContent=customView?'Otro escenario activo · '+slips[sc]+'. Ambos enlaces recuperan la comisión del estudio.':
+    'Misma comisión de $0,0005 por acción y lado. '+(sc===2?'El 0,01 % es una prueba de estrés.':'El estudio supone deslizamiento cero.');
+  const applied=params(sc);
+  document.title='VWAP Scalping · '+(page==='native'?'MultiCharts':(applied[2]||applied[3]?'Con slippage':'Sin slippage')+' · '+funds[sym]);
+}
+function accountComparison(){
+  const cell=(label,value,kind)=>'<div class="accCell '+kind+'"><small>'+label+'</small><strong>'+value+'</strong></div>';
+  const rows=accounts.map(({result:r,volume,price},j)=>{
+    const active=!!r[2],stopped=r[23],loss=r[9]<0;
+    const when=stopped?date(stopped):date(r[3]);
+    const status=!active?'Parada previa':stopped?'Se detuvo':'Hasta';
+    const details=[];
+    if(!active)details.push('La cuenta ya estaba detenida al inicio de este tramo. Sin operaciones ni aportes.');
+    else if(stopped){
+      if(price!=null&&price>r[8])details.push('Se detuvo a las '+stopped.slice(11,16)+' ET. El saldo no alcanzó para una acción de '+money(price,Math.abs(price*100-Math.round(price*100))<1e-7?2:4)+'.');
+      else details.push(mode===0?'El capital estimado al dar la señal ya no cubría una acción entera.':'Con los límites elegidos, la siguiente posición era inferior a una acción.');
+    }
+    if(volume?.[4])details.push('<b>Ejecución teórica.</b> Las órdenes superaron el volumen en el '+pct(volume[5],false,volume[5]<.01?3:2)+' de los minutos operados.');
+    return '<div class="accRow'+(sym===j?' isSelected':'')+'" data-account="'+funds[j]+'">'+
+      button(funds[j]+' ↗','data-fund="'+j+'" aria-label="Ver cartera de '+funds[j]+'"','inline assetPick')+
+      cell('Saldo inicial',money(r[7]),'accStart')+
+      cell(!active?'Saldo del tramo':stopped?'Saldo al detenerse':'Saldo final',money(r[8]),'accBalance')+
+      cell(!active?'Resultado neto':loss?'Pérdida neta':'Resultado neto',active?color(r[9]):'—','accNet')+
+      cell('Retorno acumulado',active?paint(r[10]):'—','accReturn')+
+      cell(status,when,'accEnd'+(stopped?' halted':''))+
+      (details.length?'<p class="accNote">'+details.join(' ')+'</p>':'')+'</div>';
+  });
+  const [f,c,s,b]=params();
+  const caption=sc===6?'Comisión mixta · Deslizamiento 0,01 % por lado':
+    'Comisión '+quote(f,c)+' por lado · '+(s||b?'Deslizamiento '+quote(s,b)+' por lado':'Sin deslizamiento');
+  return '<article class="accounts" id="accounts" aria-label="Saldos de las dos cuentas">'+
+    '<div class="row accHead"><h2>QQQ y TQQQ · Cuentas separadas</h2><span>'+periods[win]+' · '+sizes[mode]+' · USD</span></div>'+
+    '<div class="accCost">'+caption+'</div>'+rows.join('')+'</article>';
+}
 
 // The horizontal axis follows all eligible market sessions, even after a halt.
 function vwapCalendar(){
